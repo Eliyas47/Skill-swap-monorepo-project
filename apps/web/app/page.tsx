@@ -1,4 +1,5 @@
 import Image, { type ImageProps } from "next/image";
+import { LoginForm, RegisterForm } from "@repo/auth-feature";
 import { Button } from "@repo/ui/button";
 import styles from "./page.module.css";
 
@@ -66,6 +67,8 @@ export default function Home() {
         <Button appName="web" className={styles.secondary}>
           Open alert
         </Button>
+        <RegisterForm />
+        <LoginForm />
       </main>
       <footer className={styles.footer}>
         <a

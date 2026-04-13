@@ -1,159 +1,85 @@
-# Turborepo starter
+# SkillSwap Monorepo
 
-This Turborepo starter is maintained by the Turborepo core team.
+A Turborepo-based workspace for SkillSwap applications and reusable shared packages.
 
-## Using this example
+## Monorepo Goals
 
-Run the following command:
+- Keep feature code in reusable packages under `packages/`.
+- Keep app-specific pages and routing in `apps/`.
+- Share TypeScript, linting, and UI conventions through internal packages.
+- Make each reusable package importable through stable package names (`@repo/*`).
 
-```sh
-npx create-turbo@latest
+## Workspace Structure
+
+- `apps/web`: main Next.js app.
+- `apps/docs`: docs/reference Next.js app.
+- `packages/auth-feature`: reusable auth UI package.
+- `packages/ui`: reusable UI primitives.
+- `packages/typescript-config`: shared tsconfig presets.
+- `packages/eslint-config`: shared lint configuration.
+- `packages/*-feature`: domain packages for business logic and UI.
+
+## Reusable Package Contract
+
+Every reusable package should include:
+
+1. `package.json` with a unique `@repo/*` name and `exports` map.
+2. Root `index.ts` for stable public API.
+3. Local `tsconfig.json` extending `@repo/typescript-config`.
+4. Only public exports from package entrypoints (no deep relative imports from apps).
+5. Clear README with API and usage examples.
+
+Example `exports` shape:
+
+```json
+{
+  "name": "@repo/example-feature",
+  "exports": {
+    ".": "./index.ts",
+    "./widget": "./Widget/index.ts"
+  }
+}
 ```
 
-## What's inside?
+## How To Add A New Reusable Feature Package
 
-This Turborepo includes the following packages/apps:
+1. Create folder: `packages/<feature-name>/`.
+2. Add `package.json` with name `@repo/<feature-name>`.
+3. Add `tsconfig.json` extending `@repo/typescript-config/react-library.json`.
+4. Add `index.ts` and explicit subpath entry files.
+5. Add component/business code.
+6. Add package README.
+7. Add dependency in app: `"@repo/<feature-name>": "*"`.
 
-### Apps and Packages
+## Current Reusable Auth Package
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+`packages/auth-feature` exposes:
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+- `@repo/auth-feature`
+- `@repo/auth-feature/login-form`
+- `@repo/auth-feature/register-form`
 
-### Utilities
+It provides typed, client-safe React forms with configurable props and optional submit handlers.
 
-This Turborepo has some additional tools already setup for you:
+## Commands
 
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
+From repo root:
 
-### Build
+- `npm run dev`: run all dev tasks.
+- `npm run build`: build all apps/packages through Turbo.
+- `npm run lint`: run lint tasks.
+- `npm run check-types`: run type checks in all workspaces.
 
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo build
-```
-
-Without global `turbo`, use your package manager:
+Target a specific workspace:
 
 ```sh
-cd my-turborepo
-npx turbo build
-npm dlx turbo build
-npm exec turbo build
+turbo run check-types --filter=@repo/auth-feature
+turbo run dev --filter=web
 ```
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+## Reuse Rules
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo build --filter=docs
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo build --filter=docs
-npm exec turbo build --filter=docs
-npm exec turbo build --filter=docs
-```
-
-### Develop
-
-To develop all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo dev
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo dev
-npm exec turbo dev
-npm exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo dev --filter=web
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo dev --filter=web
-npm exec turbo dev --filter=web
-npm exec turbo dev --filter=web
-```
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-npm exec turbo login
-npm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-npm exec turbo link
-npm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+- Import from package names (`@repo/auth-feature`), not file paths across workspaces.
+- Export only stable APIs from package entrypoints.
+- Keep internal implementation details private to each package.
+- Favor typed props and callbacks to keep packages adaptable across apps.
