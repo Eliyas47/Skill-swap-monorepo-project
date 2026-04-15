@@ -1,6 +1,6 @@
 import Image, { type ImageProps } from "next/image";
 import { LoginForm, RegisterForm } from "@repo/auth-feature";
-import { Button } from "@repo/ui/button";
+import { Button } from "@repo/ui-components/button";
 import styles from "./page.module.css";
 
 type Props = Omit<ImageProps, "src"> & {
