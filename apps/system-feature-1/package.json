@@ -1,0 +1,9 @@
+{
+  "name": "system-feature-1",
+  "version": "1.0.0",
+  "main": "index.tsx",
+  "dependencies": {
+    "@repo/auth-feature": "*",
+    "@repo/ui-components": "*"
+  }
+}
