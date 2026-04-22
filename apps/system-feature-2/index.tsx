@@ -1,4 +1,4 @@
-import { Navbar, Layout, Card } from "ui-components";
+import { Navbar, Layout, Card } from "@repo/ui-components";
 
 export const SystemFeatureTwo = () => {
   return (
@@ -7,9 +7,9 @@ export const SystemFeatureTwo = () => {
 
       <h1>Skill Swap Dashboard System Feature</h1>
 
-      <Card />
-      <Card />
-      <Card />
+      <Card>Recommended Swaps</Card>
+      <Card>Upcoming Sessions</Card>
+      <Card>Profile Completion</Card>
     </Layout>
   );
 };

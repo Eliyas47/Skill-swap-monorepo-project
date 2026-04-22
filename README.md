@@ -1,85 +1,70 @@
 # SkillSwap Monorepo
 
-A Turborepo-based workspace for SkillSwap applications and reusable shared packages.
+Production-style Turborepo workspace for SkillSwap apps, shell modules, and reusable internal packages.
 
-## Monorepo Goals
+## Tech Stack
 
-- Keep feature code in reusable packages under `packages/`.
-- Keep app-specific pages and routing in `apps/`.
-- Share TypeScript, linting, and UI conventions through internal packages.
-- Make each reusable package importable through stable package names (`@repo/*`).
+- Workspaces: `npm` + `turbo`
+- Frontend: `Next.js` + `React`
+- Type safety: shared TypeScript configs via `@repo/typescript-config`
+- Linting: shared ESLint presets via `@repo/eslint-config`
 
-## Workspace Structure
+## Workspace Layout
 
-- `apps/web`: main Next.js app.
-- `apps/docs`: docs/reference Next.js app.
-- `packages/auth-feature`: reusable auth UI package.
-- `packages/ui`: reusable UI primitives.
-- `packages/typescript-config`: shared tsconfig presets.
-- `packages/eslint-config`: shared lint configuration.
-- `packages/*-feature`: domain packages for business logic and UI.
+### Apps (`apps/*`)
 
-## Reusable Package Contract
+- `apps/web`: main product app (Next.js)
+- `apps/docs`: docs/reference app (Next.js)
+- `apps/platform-shell`: shell composition module (`@repo/platform-shell`)
+- `apps/system-feature-1`: auth-oriented system feature (`@repo/system-feature-1`)
+- `apps/system-feature-2`: dashboard-oriented system feature (`@repo/system-feature-2`)
 
-Every reusable package should include:
+### Packages (`packages/*`)
 
-1. `package.json` with a unique `@repo/*` name and `exports` map.
-2. Root `index.ts` for stable public API.
-3. Local `tsconfig.json` extending `@repo/typescript-config`.
-4. Only public exports from package entrypoints (no deep relative imports from apps).
-5. Clear README with API and usage examples.
+- `packages/auth-feature`: reusable authentication UI (`@repo/auth-feature`)
+- `packages/ui-components`: reusable UI primitives (`@repo/ui-components`)
+- `packages/eslint-config`: shared lint presets
+- `packages/typescript-config`: shared TypeScript presets
 
-Example `exports` shape:
+## Monorepo Conventions
+
+- Use scoped internal names for all cross-workspace imports: `@repo/*`.
+- Expose stable public APIs through `exports` maps in `package.json`.
+- Keep each workspace independently type-checkable with local `check-types` scripts.
+- Avoid deep imports across workspaces. Import only from package entrypoints.
+
+Example package contract:
 
 ```json
 {
   "name": "@repo/example-feature",
+  "private": true,
   "exports": {
     ".": "./index.ts",
     "./widget": "./Widget/index.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
   }
 }
 ```
 
-## How To Add A New Reusable Feature Package
+## Root Commands
 
-1. Create folder: `packages/<feature-name>/`.
-2. Add `package.json` with name `@repo/<feature-name>`.
-3. Add `tsconfig.json` extending `@repo/typescript-config/react-library.json`.
-4. Add `index.ts` and explicit subpath entry files.
-5. Add component/business code.
-6. Add package README.
-7. Add dependency in app: `"@repo/<feature-name>": "*"`.
+- `npm run dev`: run all dev tasks across workspaces
+- `npm run dev:web`: run only `web` dev task
+- `npm run dev:docs`: run only `docs` dev task
+- `npm run build`: build all buildable workspaces
+- `npm run lint`: run lint tasks
+- `npm run lint:fix`: run lint with auto-fix where supported
+- `npm run check-types`: run TypeScript checks across workspaces
+- `npm run format`: format source files with Prettier
+- `npm run format:check`: verify formatting without writing changes
 
-## Current Reusable Auth Package
-
-`packages/auth-feature` exposes:
-
-- `@repo/auth-feature`
-- `@repo/auth-feature/login-form`
-- `@repo/auth-feature/register-form`
-
-It provides typed, client-safe React forms with configurable props and optional submit handlers.
-
-## Commands
-
-From repo root:
-
-- `npm run dev`: run all dev tasks.
-- `npm run build`: build all apps/packages through Turbo.
-- `npm run lint`: run lint tasks.
-- `npm run check-types`: run type checks in all workspaces.
-
-Target a specific workspace:
+## Targeted Turbo Examples
 
 ```sh
 turbo run check-types --filter=@repo/auth-feature
+turbo run check-types --filter=@repo/platform-shell
 turbo run dev --filter=web
 ```
-
-## Reuse Rules
-
-- Import from package names (`@repo/auth-feature`), not file paths across workspaces.
-- Export only stable APIs from package entrypoints.
-- Keep internal implementation details private to each package.
-- Favor typed props and callbacks to keep packages adaptable across apps.

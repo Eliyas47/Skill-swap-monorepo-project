@@ -1,8 +1,21 @@
 {
-  "name": "system-feature-2",
-  "version": "1.0.0",
-  "main": "index.tsx",
+  "name": "@repo/system-feature-2",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./index.tsx"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
   "dependencies": {
-    "ui-components": "*"
+    "@repo/ui-components": "*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "*",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "typescript": "5.9.2"
   }
 }

@@ -1,0 +1,12 @@
+{
+  "extends": "@repo/typescript-config/react-library.json",
+  "compilerOptions": {
+    "strictNullChecks": true,
+    "paths": {
+      "@repo/system-feature-1": ["../system-feature-1/index.tsx"],
+      "@repo/system-feature-2": ["../system-feature-2/index.tsx"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx"],
+  "exclude": ["node_modules"]
+}
