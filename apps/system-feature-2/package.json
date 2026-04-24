@@ -4,7 +4,7 @@
   "type": "module",
   "private": true,
   "exports": {
-    ".": "./index.tsx"
+    ".": "./index.ts"
   },
   "scripts": {
     "check-types": "tsc --noEmit"

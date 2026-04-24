@@ -1,2 +1,2 @@
-export * from "./LoginForm";
-export * from "./RegisterForm";
+export * from "./LoginForm/LoginForm";
+export * from "./RegisterForm/RegisterForm";
