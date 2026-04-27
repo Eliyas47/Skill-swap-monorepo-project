@@ -1,6 +1,6 @@
-# @repo/auth-feature
+# `@repo/auth-feature`
 
-Reusable authentication UI primitives for the SkillSwap monorepo.
+Reusable authentication feature package for the SkillSwap monorepo.
 
 ## Exports
 
@@ -43,7 +43,7 @@ export function AuthSection() {
 }
 ```
 
-Use per-component entrypoints when you only need one component:
+Use per-component entry points when you only need one component:
 
 ```tsx
 import { LoginForm } from "@repo/auth-feature/login-form";

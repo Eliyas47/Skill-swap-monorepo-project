@@ -1,6 +1,6 @@
-# @repo/ui-components
+# `@repo/ui-components`
 
-Reusable UI components package organized by component folders.
+Reusable UI component library for the SkillSwap monorepo.
 
 ## Exports
 

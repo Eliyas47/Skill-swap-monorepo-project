@@ -1,3 +1,9 @@
-# `@turbo/eslint-config`
+# `@repo/eslint-config`
 
-Collection of internal eslint configurations.
+Shared ESLint configuration package for the SkillSwap monorepo.
+
+## Exports
+
+- `@repo/eslint-config/base`
+- `@repo/eslint-config/next-js`
+- `@repo/eslint-config/react-internal`

@@ -1,0 +1,17 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": ["package.json", "/package.json", "**/package.json"],
+      "url": "https://json.schemastore.org/package.json"
+    },
+    {
+      "fileMatch": [
+        ".prettierrc",
+        ".prettierrc.json",
+        "**/.prettierrc",
+        "**/.prettierrc.json"
+      ],
+      "url": "https://json.schemastore.org/prettierrc.json"
+    }
+  ]
+}
