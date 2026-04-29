@@ -1,17 +1,104 @@
-# SkillSwap Monorepo
-
-Professional Turborepo workspace for the SkillSwap product suite.
+# SkillSwap Frontend Monorepo
 
 ## Overview
 
-This repository is organized as a reusable frontend monorepo with clear separation between application entry points and shared packages. The structure supports scalable development, consistent dependency management, and controlled reuse across the platform.
+This project implements a Component-Based Software Development (CBSD) frontend architecture using a Turborepo monorepo structure.
+
+The system is designed using layered architecture principles to ensure scalability, maintainability, and reusability of components across multiple application modules.
+
+---
+
+## Architecture Layers
+
+### 1. Shared Component Layer
+
+- Located in `packages/ui-components`
+- Contains reusable UI elements:
+  - Button
+  - Input
+  - Card
+  - Navbar
+  - Layout
+
+---
+
+### 2. Feature Layer
+
+- Located in `packages/auth-feature`
+- Contains reusable feature components:
+  - LoginForm
+  - RegisterForm
+
+---
+
+### 3. System Layer
+
+- Located in `apps/`
+- Includes:
+  - system-feature-1 (Authentication module)
+  - system-feature-2 (Dashboard module)
+
+---
+
+### 4. Platform Layer
+
+- Located in `apps/platform-shell`
+- Integrates all system-level applications into one unified interface
+
+---
+
+## Documentation
+
+- Located in `docs/`
+- Provides structured explanation of all architectural layers
+
+---
+
+## Key Concepts Applied
+
+- Component Reusability
+- Layered Architecture
+- Monorepo Structure (Turborepo)
+- Separation of Concerns
+- Scalable Frontend Design
+
+---
+
+## Usage — Importing components
+
+Where packages are exposed at the workspace/package name level, prefer importing from the package name entrypoint. For example, if your workspace package names are `auth-feature` and `ui-components`, use:
+
+```ts
+import { LoginForm } from "auth-feature";
+import { Button } from "ui-components";
+
+// Example usage in a React component
+export default function SignInPage() {
+	return (
+		<div>
+			<LoginForm />
+			<Button onClick={() => console.log('clicked')}>Continue</Button>
+		</div>
+	);
+}
+```
+
+Note: these import paths assume your monorepo exposes package entrypoints with the names `auth-feature` and `ui-components` (via each package's `package.json` `name` field and workspace resolution). If your repo uses scoped names (e.g. `@repo/auth-feature`) prefer those scoped names instead.
+
+---
+
+## Conclusion
+
+This project demonstrates a complete CBSD frontend architecture with clear separation between shared components, feature modules, system-level applications, and platform-level orchestration.
+
+---
 
 ## Stack
 
 - Workspace management: npm workspaces + Turborepo
 - UI layer: Next.js + React
-- Shared types: `@repo/typescript-config`
-- Shared linting: `@repo/eslint-config`
+- Shared types: `packages/typescript-config`
+- Shared linting: `packages/eslint-config`
 
 ## Workspace Layout
 
@@ -29,14 +116,6 @@ This repository is organized as a reusable frontend monorepo with clear separati
 - `packages/ui-components`: reusable UI component library
 - `packages/eslint-config`: shared ESLint presets
 - `packages/typescript-config`: shared TypeScript presets
-
-## Monorepo Standards
-
-- Use `@repo/*` for internal package imports.
-- Expose public entry points through `package.json` exports.
-- Keep modules independently type-checkable with local `check-types` scripts.
-- Prefer entry-point imports over deep cross-workspace paths.
-- Keep boilerplate and generated artifacts out of versioned source folders.
 
 ## Root Commands
 
