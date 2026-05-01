@@ -50,6 +50,7 @@ The system is designed using layered architecture principles to ensure scalabili
 ## Documentation
 
 - Located in `docs/`
+- Main architecture document: [ARCHITECTURE.md](ARCHITECTURE.md)
 - Provides structured explanation of all architectural layers
 
 ---

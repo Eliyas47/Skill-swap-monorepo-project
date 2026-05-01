@@ -16,10 +16,14 @@ export default function Home() {
           </p>
 
           <div className={styles.ctas}>
-            <Button appName="docs" className={styles.primary}>
+            <Button appName="docs" variant="primary" className={styles.primary}>
               Explore documentation
             </Button>
-            <Button appName="docs" className={styles.secondary}>
+            <Button
+              appName="docs"
+              variant="secondary"
+              className={styles.secondary}
+            >
               Review workspace layout
             </Button>
           </div>

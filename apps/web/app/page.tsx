@@ -18,10 +18,14 @@ export default function Home() {
           </p>
 
           <div className={styles.ctas}>
-            <Button appName="web" className={styles.primary}>
+            <Button appName="web" variant="primary" className={styles.primary}>
               Open web workspace
             </Button>
-            <Button appName="web" className={styles.secondary}>
+            <Button
+              appName="web"
+              variant="secondary"
+              className={styles.secondary}
+            >
               Review shared modules
             </Button>
           </div>
